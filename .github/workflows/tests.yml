@@ -1,0 +1,47 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.13"]
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: trade_app
+          POSTGRES_PASSWORD: ci_only
+          POSTGRES_DB: trade_quality
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U trade_app -d trade_quality"
+          --health-interval 2s
+          --health-timeout 5s
+          --health-retries 30
+
+    env:
+      POSTGRES_HOST: 127.0.0.1
+      POSTGRES_PORT: 5432
+      POSTGRES_USER: trade_app
+      POSTGRES_PASSWORD: ci_only
+      POSTGRES_DB: trade_quality
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - run: pip install -r requirements.txt
+      # The tests create their own database from sql/schema.sql.
+      - run: python -m pytest -v

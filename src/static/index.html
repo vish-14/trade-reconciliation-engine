@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trade Reconciliation</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1>Trade Reconciliation</h1>
+    <label>Run <select id="run-select"></select></label>
+    <button id="run-button" type="button">Run checks</button>
+  </header>
+
+  <p id="summary" role="status">Loading</p>
+
+  <main>
+    <section aria-labelledby="rules-heading">
+      <h2 id="rules-heading">Findings by rule</h2>
+      <table id="rules">
+        <thead>
+          <tr><th>Rule</th><th>Finds</th><th>Severity</th><th class="number">Count</th><th aria-hidden="true"></th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section aria-labelledby="findings-heading">
+      <div class="toolbar">
+        <h2 id="findings-heading">All findings</h2>
+        <button id="clear-rule" type="button" class="link" hidden>Show all rules</button>
+        <label>Severity
+          <select id="severity-select">
+            <option value="">Any</option>
+            <option value="HIGH">High</option>
+            <option value="MEDIUM">Medium</option>
+            <option value="LOW">Low</option>
+          </select>
+        </label>
+      </div>
+      <table id="findings">
+        <thead>
+          <tr><th>Rule</th><th>Trade</th><th>Problem</th><th>Source row</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <div class="pager">
+        <span id="page-info"></span>
+        <button id="previous" type="button">Previous</button>
+        <button id="next" type="button">Next</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

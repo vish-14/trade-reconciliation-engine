@@ -94,5 +94,10 @@ CREATE TABLE planted_errors (
 -- INDEXES
 -- Primary keys and UNIQUE constraints already create indexes. The one on findings
 -- starts with run_id, rule_id, so it also serves the most common findings filters.
--- The staging tables get no extra index yet. Phase 7 measures the slowest check
--- first and then adds an index that the timings justify.
+
+-- R02 was the slowest check. It needs trades sorted by these columns, and this index
+-- stores them already sorted. INCLUDE adds trade_ref so the table itself is not read.
+-- The timings are in docs/performance.md.
+CREATE INDEX stg_trades_same_details_idx
+    ON stg_trades (account_id, security_id, side, quantity, price, executed_at, row_id)
+    INCLUDE (trade_ref);
